@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="form-wrapper">
+            <div class="header">
+                <h2>Welcome Back</h2>
+                <p>Log in to access your secure dashboard.</p>
+            </div>
+            
+            <div id="alert-box" class="alert hidden"></div>
+
+            <form id="auth-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" id="primary-btn" class="btn-primary">Log In</button>
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <button type="button" id="toggle-form-btn" class="btn-secondary">Create an account</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Concept for successful login -->
+    <div id="dashboard" class="dashboard-container hidden">
+        <div class="header">
+            <h2>Dashboard</h2>
+            <p id="dashboard-welcome">Welcome, User!</p>
+        </div>
+        <div class="status-card">
+            <h3>Secret Area</h3>
+            <p>You have successfully entered the secure area. Keep this environment safe.</p>
+        </div>
+        <button id="logout-btn" class="btn-secondary">Log Out</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
